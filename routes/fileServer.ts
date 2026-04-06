@@ -30,6 +30,14 @@ export function servePublicFiles () {
       challengeUtils.solveIf(challenges.directoryListingChallenge, () => { return file.toLowerCase() === 'acquisitions.md' })
       verifySuccessfulPoisonNullByteExploit(file)
 
+      const ftpRoot = path.resolve('ftp')
+      const absolutePath = path.resolve(ftpRoot, file)
+      const rel = path.relative(ftpRoot, absolutePath)
+      if (rel.startsWith('..') || path.isAbsolute(rel)) {
+        res.status(403)
+        next(new Error('invalid file path'))
+        return
+      }
       res.sendFile(path.resolve('ftp/', file))
     } else {
       res.status(403)
