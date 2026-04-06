@@ -42,7 +42,7 @@
           [31m[1m[24m❰❰ Blocking ❱❱[0m
           Detected a call to `replaceAll()` in an attempt to HTML escape the string                          
           `tableData[i].description.replaceAll('<', '&lt;')`. Manually sanitizing input through a manually   
-          built list can be circumvented in many situations, and it's better to use a well known sanitization
+          built list ca.n be circumvented in many situations, and it's better to use a well known sanitization
           library such as `sanitize-html` or `DOMPurify`.                                                    
           Details: https://sg.run/AzoB                                                                       
                                                                                                              
